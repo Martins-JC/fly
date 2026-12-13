@@ -1,0 +1,92 @@
+"use client";
+
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowDown, ArrowRight, ArrowUpRight, Clock3, MapPin, Menu, ShieldCheck, Ticket, X, Instagram, Phone } from "lucide-react";
+
+const ticketUrl = "https://flypark.tikt.com.br/compra_ingresso_online_new/?filial=001";
+const whatsapp = "https://wa.me/5566996779080";
+const attractions = [
+  ["01", "Collide", "Arena de dodgeball com trampolins.", "BATTLE / MOVIMENTO", "collide"],
+  ["02", "Assemble", "Circuito de obstáculos para testar agilidade e equilíbrio.", "DESAFIO / AGILIDADE", "assemble"],
+  ["03", "Map", "Explore um labirinto de caminhos e descobertas.", "EXPLORAÇÃO / AVENTURA", "map"],
+  ["04", "Black Hole", "Uma experiência de descida cheia de adrenalina.", "ADRENALINA / CORAGEM", "black"],
+  ["05", "Meteor Shower", "Salte e mergulhe em uma experiência de movimento.", "SALTO / DIVERSÃO", "meteor"],
+  ["06", "Stars Path", "Um percurso suspenso para ir mais longe.", "ALTURA / EQUILÍBRIO", "stars"],
+  ["07", "Sphere", "Uma estrutura de trampolins para explorar em 360°.", "MOVIMENTO / 360°", "sphere"],
+  ["08", "Focus", "Desafie seus limites na área de escalada.", "FOCO / SUPERAÇÃO", "focus"],
+];
+
+const fade = { hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: .65, ease: [0.22, 1, 0.36, 1] } } };
+
+export default function Home() {
+  const [open, setOpen] = useState(false);
+  const reduce = useReducedMotion();
+  const reveal = reduce ? {} : { initial: "hidden", whileInView: "show", viewport: { once: true, amount: .15 }, variants: fade };
+  const links = [["O parque","#parque"],["Atrações","#atracoes"],["Ingressos","#ingressos"],["Festas e grupos","#experiencias"],["Onde estamos","#localizacao"]];
+  return (
+    <main>
+      <header className="header">
+        <a className="brand" href="#" aria-label="Fly Park início"><span className="brand-mark">F</span><span>FLY<span className="brand-light">PARK</span><small>INDOOR EXPERIENCE</small></span></a>
+        <nav className="desktop-nav">{links.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav>
+        <a className="nav-cta" href={ticketUrl} target="_blank" rel="noreferrer">Comprar ingresso <ArrowUpRight size={16}/></a>
+        <button className="menu-toggle" onClick={()=>setOpen(!open)} aria-label={open?"Fechar menu":"Abrir menu"}>{open?<X/>:<Menu/>}</button>
+      </header>
+      {open && <nav className="mobile-nav">{links.map(([label,href])=><a key={href} href={href} onClick={()=>setOpen(false)}>{label}</a>)}<a href={ticketUrl}>Comprar ingresso ↗</a></nav>}
+
+      <section className="hero">
+        <div className="hero-grid"/>
+        <div className="hero-orb orb-one"/><div className="hero-orb orb-two"/>
+        <div className="hero-copy">
+          <motion.div {...(reduce?{}:{initial:{opacity:0,y:18},animate:{opacity:1,y:0},transition:{duration:.7}})} className="eyebrow"><span/> SORRISO • MATO GROSSO <span className="eyebrow-line"/></motion.div>
+          <motion.h1 {...(reduce?{}:{initial:{opacity:0,y:35},animate:{opacity:1,y:0},transition:{duration:.85,delay:.12}})}>A DIVERSÃO<br/>GANHA <em>ASAS.</em></motion.h1>
+          <motion.p {...(reduce?{}:{initial:{opacity:0,y:20},animate:{opacity:1,y:0},transition:{duration:.7,delay:.28}})}>Um lugar para sair da rotina, desafiar seus limites e transformar qualquer dia em uma grande aventura.</motion.p>
+          <motion.div className="hero-actions" {...(reduce?{}:{initial:{opacity:0,y:18},animate:{opacity:1,y:0},transition:{duration:.7,delay:.4}})}>
+            <a className="button button-yellow" href={ticketUrl} target="_blank" rel="noreferrer"><Ticket size={18}/> GARANTA SEU INGRESSO <ArrowUpRight size={17}/></a>
+            <a className="button button-ghost" href="#atracoes">EXPLORAR O PARQUE <ArrowDown size={16}/></a>
+          </motion.div>
+          <div className="hero-meta"><span><MapPin size={15}/> Sorriso, MT</span><span><Clock3 size={15}/> Sessões de 55 minutos*</span></div>
+        </div>
+        <div className="hero-art" aria-label="Composição gráfica abstrata inspirada em movimento e salto">
+          <div className="art-ring ring-a"/><div className="art-ring ring-b"/><div className="art-ring ring-c"/>
+          <div className="art-slab"><span>MOVE</span><strong>YOUR<br/>WORLD</strong><i>F / P</i></div>
+          <div className="art-sticker">LET’S<br/>FLY!<b>✳</b></div>
+          <div className="art-index">01 — EXPERIENCE THE EXTRAORDINARY</div>
+        </div>
+        <a className="scroll-cue" href="#parque"><span/> ROLE PARA DESCOBRIR</a>
+        <div className="hero-bottom">ENERGY IN EVERY JUMP <b>✳</b> GOOD VIBES ONLY <b>✳</b> MAKE IT FLY</div>
+      </section>
+
+      <section className="intro section-pad" id="parque">
+        <motion.div {...reveal} className="section-kicker">01 / SOBRE O FLY PARK</motion.div>
+        <motion.div {...reveal} className="intro-layout">
+          <h2>MAIS QUE UM<br/><span>PARQUE.</span><br/>UM NOVO JEITO<br/>DE SE DIVERTIR.</h2>
+          <div className="intro-text"><p className="big-copy">Desacelere a rotina. Acelere a diversão.</p><p>O Fly Park Indoor é um espaço de entretenimento em Sorriso, pensado para quem gosta de movimento, desafios e bons momentos. Reúna a galera, venha com a família e descubra novas formas de brincar.</p><a className="text-link" href="#atracoes">CONHEÇA AS ATRAÇÕES <ArrowRight size={17}/></a></div>
+        </motion.div>
+        <div className="stats-row"><div><strong>08</strong><span>ESTAÇÕES LISTADAS</span></div><div><strong>55<span>MIN</span></strong><span>DURAÇÃO DA SESSÃO*</span></div><div><strong>∞</strong><span>HISTÓRIAS PRA CONTAR</span></div></div>
+      </section>
+
+      <section className="attractions section-pad" id="atracoes">
+        <div className="section-heading"><div><div className="section-kicker">02 / ESCOLHA SUA AVENTURA</div><h2>QUAL VAI SER<br/><span>SEU PRÓXIMO</span> DESAFIO?</h2></div><p>Descubra as estações do Fly Park e encontre seu jeito favorito de entrar em movimento.</p></div>
+        <div className="attraction-grid">{attractions.map(([num,name,desc,tag,style],i)=><motion.article {...reveal} className={`attraction-card ${style}`} key={name}><div className="card-top"><span>{num} / 08</span><span>FLY PARK</span></div><div className="card-graphic"><div className="graphic-shape"/><span className="graphic-word">{name.toUpperCase()}</span><span className="graphic-plus">✳</span></div><div className="card-info"><div><small>{tag}</small><h3>{name}</h3><p>{desc}</p></div><span className="round-arrow"><ArrowUpRight size={20}/></span></div></motion.article>)}</div>
+        <p className="disclaimer">*As atrações, condições de acesso e restrições podem variar. Consulte a equipe do parque antes da visita.</p>
+      </section>
+
+      <section className="ticket-section section-pad" id="ingressos">
+        <div className="ticket-shape">FLY<br/>MORE</div>
+        <div className="ticket-content"><div className="section-kicker">03 / SEU PRÓXIMO ROLÊ COMEÇA AQUI</div><h2>O MELHOR<br/>PLANO É <em>VIR.</em></h2><p>Consulte os valores, horários disponíveis e condições diretamente no sistema oficial de ingressos.</p><a className="button button-dark" href={ticketUrl} target="_blank" rel="noreferrer"><Ticket size={18}/> VER INGRESSOS E DISPONIBILIDADE <ArrowUpRight size={17}/></a><small>Valores e disponibilidade sujeitos a alteração. A confirmação ocorre no sistema oficial.</small></div>
+      </section>
+
+      <section className="experiences section-pad" id="experiencias">
+        <div className="section-kicker">04 / MOMENTOS QUE VIRAM MEMÓRIA</div><div className="experience-layout"><h2>CELEBRE<br/>DO SEU <span>JEITO.</span></h2><div><p className="big-copy">Tem motivo melhor para reunir todo mundo?</p><p>Quer organizar uma comemoração, uma visita em grupo ou entender as possibilidades para eventos? Fale diretamente com a equipe do Fly Park para consultar formatos, disponibilidade e condições.</p><a className="button button-yellow" href={whatsapp} target="_blank" rel="noreferrer">CONVERSAR COM A EQUIPE <ArrowUpRight size={17}/></a></div></div>
+        <div className="experience-tags"><span>ANIVERSÁRIOS</span><span>ESCOLAS E GRUPOS</span><span>EVENTOS</span><span>MEMÓRIAS INCRÍVEIS</span></div>
+      </section>
+
+      <section className="safety section-pad"><div className="safety-icon"><ShieldCheck size={42}/></div><div><div className="section-kicker">05 / DIVERSÃO COM RESPONSABILIDADE</div><h2>CURTA CADA<br/><span>MOMENTO.</span></h2><p>Para uma experiência tranquila, siga as orientações da equipe, respeite as regras de cada estação e confira as condições de participação antes de começar.</p></div><a className="text-link" href={whatsapp} target="_blank" rel="noreferrer">TIRE SUAS DÚVIDAS <ArrowUpRight size={17}/></a></section>
+
+      <section className="location section-pad" id="localizacao"><div><div className="section-kicker">06 / VEM PRO FLY</div><h2>SEU PRÓXIMO<br/>DESTINO É <span>AQUI.</span></h2><div className="location-details"><p><MapPin/> Av. Noêmia Tonello Dalmolin, 4296<br/>Vila Rica, Sorriso – MT, 78891-310</p><p><Clock3/> Terça a quinta: 15h às 21h<br/>Sexta e sábado: 15h às 22h<br/>Domingo: 15h às 20h<br/><small>Segundas-feiras: fechado, exceto feriados.</small></p><p><Phone/> (66) 99677-9080</p></div><div className="location-actions"><a className="button button-yellow" href="https://www.google.com/maps/search/?api=1&query=Av.+Noêmia+Tonello+Dalmolin%2C+4296%2C+Sorriso+MT" target="_blank" rel="noreferrer">COMO CHEGAR <ArrowUpRight size={17}/></a><a className="button button-ghost" href={whatsapp} target="_blank" rel="noreferrer">WHATSAPP <ArrowUpRight size={17}/></a></div></div><div className="map-panel"><div className="map-grid"/><div className="map-pin"><MapPin size={30}/><b>FLY PARK</b><small>SORRISO • MT</small></div><span className="map-coord">12°32' S / 55°43' W</span></div></section>
+
+      <footer className="footer"><div className="footer-main"><a className="brand footer-brand" href="#"><span className="brand-mark">F</span><span>FLY<span className="brand-light">PARK</span><small>INDOOR EXPERIENCE</small></span></a><h2>VAI FICAR<br/>SÓ OLHANDO?</h2><a className="button button-yellow" href={ticketUrl} target="_blank" rel="noreferrer">BORA VOAR <ArrowUpRight size={17}/></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} FLY PARK INDOOR</span><span>A DIVERSÃO GANHA ASAS.</span><div><a href="https://instagram.com/fly.indoor" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={18}/></a><a href={whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp"><Phone size={18}/></a></div></div><p className="footer-note">Informações comerciais apresentadas com base nos dados disponíveis no projeto anterior. Confirme preços, atrações, horários e regras com o parque antes de publicar.</p></footer>
+    </main>
+  );
+}
