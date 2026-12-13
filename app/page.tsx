@@ -68,7 +68,7 @@ export default function Home() {
 
       <section className="attractions section-pad" id="atracoes">
         <div className="section-heading"><div><div className="section-kicker">02 / ESCOLHA SUA AVENTURA</div><h2>QUAL VAI SER<br/><span>SEU PRÓXIMO</span> DESAFIO?</h2></div><p>Descubra as estações do Fly Park e encontre seu jeito favorito de entrar em movimento.</p></div>
-        <div className="attraction-grid">{attractions.map(([num,name,desc,tag,style],i)=><motion.article {...reveal} className={`attraction-card ${style}`} key={name}><div className="card-top"><span>{num} / 08</span><span>FLY PARK</span></div><div className="card-graphic"><div className="graphic-shape"/><span className="graphic-word">{name.toUpperCase()}</span><span className="graphic-plus">✳</span></div><div className="card-info"><div><small>{tag}</small><h3>{name}</h3><p>{desc}</p></div><span className="round-arrow"><ArrowUpRight size={20}/></span></div></motion.article>)}</div>
+        <div className="attraction-grid">{attractions.map(([num,name,desc,tag,style])=><motion.article {...reveal} className={`attraction-card ${style}`} key={name}><div className="card-top"><span>{num} / 08</span><span>FLY PARK</span></div><div className="card-graphic"><div className="graphic-shape"/><span className="graphic-word">{name.toUpperCase()}</span><span className="graphic-plus">✳</span></div><div className="card-info"><div><small>{tag}</small><h3>{name}</h3><p>{desc}</p></div><span className="round-arrow"><ArrowUpRight size={20}/></span></div></motion.article>)}</div>
         <p className="disclaimer">*As atrações, condições de acesso e restrições podem variar. Consulte a equipe do parque antes da visita.</p>
       </section>
 
