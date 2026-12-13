@@ -7,14 +7,14 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Clock3, MapPin, Menu, ShieldCheck,
 const ticketUrl = "https://flypark.tikt.com.br/compra_ingresso_online_new/?filial=001";
 const whatsapp = "https://wa.me/5566996779080";
 const attractions = [
-  ["01", "Collide", "Arena de dodgeball com trampolins.", "BATTLE / MOVIMENTO", "collide"],
-  ["02", "Assemble", "Circuito de obstáculos para testar agilidade e equilíbrio.", "DESAFIO / AGILIDADE", "assemble"],
-  ["03", "Map", "Explore um labirinto de caminhos e descobertas.", "EXPLORAÇÃO / AVENTURA", "map"],
-  ["04", "Black Hole", "Uma experiência de descida cheia de adrenalina.", "ADRENALINA / CORAGEM", "black"],
-  ["05", "Meteor Shower", "Salte e mergulhe em uma experiência de movimento.", "SALTO / DIVERSÃO", "meteor"],
-  ["06", "Stars Path", "Um percurso suspenso para ir mais longe.", "ALTURA / EQUILÍBRIO", "stars"],
-  ["07", "Sphere", "Uma estrutura de trampolins para explorar em 360°.", "MOVIMENTO / 360°", "sphere"],
-  ["08", "Focus", "Desafie seus limites na área de escalada.", "FOCO / SUPERAÇÃO", "focus"],
+  ["01", "Collide", "Uma estação para desafiar seus movimentos.", "BATTLE / MOVIMENTO", "collide"],
+  ["02", "Assamble", "Uma estação para testar agilidade e equilíbrio.", "DESAFIO / AGILIDADE", "assemble"],
+  ["03", "Map", "Uma estação de exploração e movimento.", "EXPLORAÇÃO / AVENTURA", "map"],
+  ["04", "Black Hole", "Uma experiência imersiva para sair da rotina.", "ADRENALINA / CORAGEM", "black"],
+  ["05", "Meteor Shower", "Uma estação para se movimentar e se divertir.", "SALTO / DIVERSÃO", "meteor"],
+  ["06", "Stars Path", "Uma experiência de movimento e equilíbrio.", "ALTURA / EQUILÍBRIO", "stars"],
+  ["07", "Sphere", "Uma estação para explorar novos movimentos.", "MOVIMENTO / 360°", "sphere"],
+  ["08", "Focus", "Uma estação para colocar foco e movimento em prática.", "FOCO / SUPERAÇÃO", "focus"],
 ];
 
 const fade = { hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: .65, ease: [0.22, 1, 0.36, 1] } } };
@@ -84,7 +84,7 @@ export default function Home() {
 
       <section className="safety section-pad"><div className="safety-icon"><ShieldCheck size={42}/></div><div><div className="section-kicker">05 / DIVERSÃO COM RESPONSABILIDADE</div><h2>CURTA CADA<br/><span>MOMENTO.</span></h2><p>Para uma experiência tranquila, siga as orientações da equipe, respeite as regras de cada estação e confira as condições de participação antes de começar.</p></div><a className="text-link" href={whatsapp} target="_blank" rel="noreferrer">TIRE SUAS DÚVIDAS <ArrowUpRight size={17}/></a></section>
 
-      <section className="location section-pad" id="localizacao"><div><div className="section-kicker">06 / VEM PRO FLY</div><h2>SEU PRÓXIMO<br/>DESTINO É <span>AQUI.</span></h2><div className="location-details"><p><MapPin/> Av. Noêmia Tonello Dalmolin, 4296<br/>Vila Rica, Sorriso – MT, 78891-310</p><p><Clock3/> Terça a quinta: 15h às 21h<br/>Sexta e sábado: 15h às 22h<br/>Domingo: 15h às 20h<br/><small>Segundas-feiras: fechado, exceto feriados.</small></p><p><Phone/> (66) 99677-9080</p></div><div className="location-actions"><a className="button button-yellow" href="https://www.google.com/maps/search/?api=1&query=Av.+Noêmia+Tonello+Dalmolin%2C+4296%2C+Sorriso+MT" target="_blank" rel="noreferrer">COMO CHEGAR <ArrowUpRight size={17}/></a><a className="button button-ghost" href={whatsapp} target="_blank" rel="noreferrer">WHATSAPP <ArrowUpRight size={17}/></a></div></div><div className="map-panel"><div className="map-grid"/><div className="map-pin"><MapPin size={30}/><b>FLY PARK</b><small>SORRISO • MT</small></div><span className="map-coord">12°32' S / 55°43' W</span></div></section>
+      <section className="location section-pad" id="localizacao"><div><div className="section-kicker">06 / VEM PRO FLY</div><h2>SEU PRÓXIMO<br/>DESTINO É <span>AQUI.</span></h2><div className="location-details"><p><MapPin/> Av. Noêmia Tonello Dalmolin, 4296<br/>Vila Rica, Sorriso – MT, 78891-310</p><p><Clock3/> Terça a quinta: 15h às 21h<br/>Sexta e sábado: 15h às 22h<br/>Domingo: 15h às 20h<br/><small>Segundas-feiras: fechado, exceto feriados.</small></p><p><Phone/> (66) 99677-9080</p></div><div className="location-actions"><a className="button button-yellow" href="https://www.google.com/maps/search/?api=1&query=Av.+Noêmia+Tonello+Dalmolin%2C+4296%2C+Sorriso+MT" target="_blank" rel="noreferrer">COMO CHEGAR <ArrowUpRight size={17}/></a><a className="button button-ghost" href={whatsapp} target="_blank" rel="noreferrer">WHATSAPP <ArrowUpRight size={17}/></a></div></div><div className="map-panel"><iframe title="Mapa de localização do Fly Park Indoor" src="https://www.google.com/maps?q=Av.+No%C3%AAmia+Tonello+Dalmolin,+4296,+Vila+Rica,+Sorriso,+MT&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /><a className="map-open" href="https://www.google.com/maps/search/?api=1&query=Av.+No%C3%AAmia+Tonello+Dalmolin%2C+4296%2C+Sorriso%2C+MT" target="_blank" rel="noreferrer">ABRIR NO GOOGLE MAPS <ArrowUpRight size={15}/></a></div></section>
 
       <footer className="footer"><div className="footer-main"><a className="brand footer-brand" href="#"><span className="brand-mark">F</span><span>FLY<span className="brand-light">PARK</span><small>INDOOR EXPERIENCE</small></span></a><h2>VAI FICAR<br/>SÓ OLHANDO?</h2><a className="button button-yellow" href={ticketUrl} target="_blank" rel="noreferrer">BORA VOAR <ArrowUpRight size={17}/></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} FLY PARK INDOOR</span><span>A DIVERSÃO GANHA ASAS.</span><div><a href="https://instagram.com/fly.indoor" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={18}/></a><a href={whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp"><Phone size={18}/></a></div></div><p className="footer-note">Informações comerciais apresentadas com base nos dados disponíveis no projeto anterior. Confirme preços, atrações, horários e regras com o parque antes de publicar.</p></footer>
     </main>
