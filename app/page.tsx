@@ -6,16 +6,19 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Clock3, MapPin, Menu, ShieldCheck,
 
 const ticketUrl = "https://flypark.tikt.com.br/compra_ingresso_online_new/?filial=001";
 const whatsapp = "https://wa.me/5566996779080";
-const attractions = [
-  ["01", "Collide", "Uma estação para desafiar seus movimentos.", "BATTLE / MOVIMENTO", "collide"],
-  ["02", "Assamble", "Uma estação para testar agilidade e equilíbrio.", "DESAFIO / AGILIDADE", "assemble"],
-  ["03", "Map", "Uma estação de exploração e movimento.", "EXPLORAÇÃO / AVENTURA", "map"],
-  ["04", "Black Hole", "Uma experiência imersiva para sair da rotina.", "ADRENALINA / CORAGEM", "black"],
-  ["05", "Meteor Shower", "Uma estação para se movimentar e se divertir.", "SALTO / DIVERSÃO", "meteor"],
-  ["06", "Stars Path", "Uma experiência de movimento e equilíbrio.", "ALTURA / EQUILÍBRIO", "stars"],
-  ["07", "Sphere", "Uma estação para explorar novos movimentos.", "MOVIMENTO / 360°", "sphere"],
-  ["08", "Focus", "Uma estação para colocar foco e movimento em prática.", "FOCO / SUPERAÇÃO", "focus"],
+const attractionImages = [
+  "https://static.wixstatic.com/media/289a23_584d0dfc73534ad8b18fd45b06a47ed0~mv2.jpg",
+  "https://static.wixstatic.com/media/289a23_a0532a9af3bf4014b7c65ddcf5f724e6~mv2.jpg",
+  "https://static.wixstatic.com/media/289a23_505c89ab32c34629b5277e536e3d7cd9~mv2.jpg",
+  "https://static.wixstatic.com/media/289a23_51a371a6be5740ed81ec2f3bdc951745~mv2.jpg",
+  "https://static.wixstatic.com/media/289a23_a9a69deb92674d3c93ec60406b003476~mv2.jpg",
+  "https://static.wixstatic.com/media/289a23_cbf891d3f3394cb0b8fa3f0909f8d3f4~mv2.jpg",
+  "https://static.wixstatic.com/media/289a23_0770e4a560e94c17a5f6147d4eb30251~mv2.jpg",
 ];
+const attractions = [
+  "COLLIDE", "ASSAMBLE", "MAP", "BLACK HOLE",
+  "METEOR SHOWER", "STARS PATH", "SPHERE", "FOCUS",
+].map((name, index) => ({ name, image: attractionImages[index % attractionImages.length], number: String(index + 1).padStart(2, "0") }));
 
 const fade = { hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: .65, ease: [0.22, 1, 0.36, 1] } } };
 
@@ -67,9 +70,9 @@ export default function Home() {
       </section>
 
       <section className="attractions section-pad" id="atracoes">
-        <div className="section-heading"><div><div className="section-kicker">02 / ESCOLHA SUA AVENTURA</div><h2>QUAL VAI SER<br/><span>SEU PRÓXIMO</span> DESAFIO?</h2></div><p>Descubra as estações do Fly Park e encontre seu jeito favorito de entrar em movimento.</p></div>
-        <div className="attraction-grid">{attractions.map(([num,name,desc,tag,style])=><motion.article {...reveal} className={`attraction-card ${style}`} key={name}><div className="card-top"><span>{num} / 08</span><span>FLY PARK</span></div><div className="card-graphic"><div className="graphic-shape"/><span className="graphic-word">{name.toUpperCase()}</span><span className="graphic-plus">✳</span></div><div className="card-info"><div><small>{tag}</small><h3>{name}</h3><p>{desc}</p></div><span className="round-arrow"><ArrowUpRight size={20}/></span></div></motion.article>)}</div>
-        <p className="disclaimer">*As atrações, condições de acesso e restrições podem variar. Consulte a equipe do parque antes da visita.</p>
+        <div className="section-heading"><div><div className="section-kicker">02 / CONHEÇA AS ESTAÇÕES</div><h2>UM PARQUE.<br/><span>OITO ESTAÇÕES.</span><br/>MUITAS FORMAS<br/>DE SE DIVERTIR.</h2></div><p>Explore as estações do Fly Park Indoor. Cada uma faz parte de uma experiência pensada para colocar a diversão em movimento.</p></div>
+        <div className="attraction-grid">{attractions.map((item,index)=><motion.article key={item.name} className="attraction-card" initial={reduce?false:{opacity:0,y:55,scale:.96}} whileInView={reduce?{}:{opacity:1,y:0,scale:1}} viewport={{once:true,amount:.18}} transition={{duration:.7,delay:(index%4)*.09,ease:[.22,1,.36,1]}} whileHover={reduce?{}:{y:-12}}><div className="station-photo" style={{backgroundImage:`linear-gradient(180deg,rgba(0,0,0,.02) 30%,rgba(0,0,0,.78) 100%),url("${item.image}")`}}/><div className="station-top"><span>{item.number} / 08</span><span>FLY PARK INDOOR</span></div><div className="station-bottom"><span className="station-index">ESTAÇÃO {item.number}</span><h3>{item.name}</h3><span className="station-arrow"><ArrowUpRight size={22}/></span></div><div className="station-accent"/></motion.article>)}</div>
+        <p className="disclaimer">Imagens ilustrativas das estações publicadas nos canais oficiais do Fly Park. Consulte a equipe para informações sobre funcionamento e condições de acesso.</p>
       </section>
 
       <section className="ticket-section section-pad" id="ingressos">
