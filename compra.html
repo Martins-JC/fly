@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comprar Ingresso — Fly Park Indoor (réplica de fluxo)</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="compra.css" />
+</head>
+<body>
+
+  <p class="demo-note">
+    ⚠ Reprodução estrutural para fins de estudo — a página real da Tikt está protegida e não foi acessível;
+    textos/imagens são placeholders e <strong>não há processamento de pagamento</strong>.
+    <a href="index.html">← voltar à landing</a>
+  </p>
+
+  <!-- ===== HEADER ===== -->
+  <header class="shop-header">
+    <a class="brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+        <circle cx="17" cy="17" r="16" stroke="#FA773C" stroke-width="2"/>
+        <path d="M10 22 L17 9 L24 22" stroke="#CFFF28" stroke-width="2.5" fill="none"/>
+      </svg>
+      <span>FLY PARK<br><small>INDOOR</small></span>
+    </a>
+    <div class="header-sub">
+      <strong>Compra de ingresso</strong>
+      <span>Vila Rica · Sorriso/MT · filial 001</span>
+    </div>
+  </header>
+
+  <!-- ===== EVENTO ===== -->
+  <section class="event-hero">
+    <div class="event-photo photo-slot" data-label="FOTO · Parque">
+      <span>FOTO AQUI</span>
+    </div>
+    <div class="event-info">
+      <h1>Fly Park Indoor</h1>
+      <p class="event-meta">
+        <span>⏱ 55 minutos de salto</span>
+        <span>📍 Av. Noêmia Tonello Dalmolin, 4296</span>
+        <span>🗓 Ter–Qui 15–21h · Sex/Sáb 15–22h · Dom 15–20h</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== PASSOS ===== -->
+  <ol class="steps" id="steps">
+    <li class="active">1 · Data</li>
+    <li>2 · Horário</li>
+    <li>3 · Ingressos</li>
+    <li>4 · Seus dados</li>
+    <li>5 · Pagamento</li>
+  </ol>
+
+  <main class="shop-grid">
+
+    <div class="shop-main">
+
+      <!-- PASSO 1: CALENDÁRIO -->
+      <section class="step" id="step-1">
+        <h2>Escolha a data</h2>
+        <div class="calendar">
+          <div class="cal-nav">
+            <button id="calPrev" aria-label="Mês anterior">‹</button>
+            <h3 id="calLabel">—</h3>
+            <button id="calNext" aria-label="Próximo mês">›</button>
+          </div>
+          <div class="cal-week">
+            <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <p class="cal-note">Segunda-feira: fechado.</p>
+        </div>
+      </section>
+
+      <!-- PASSO 2: HORÁRIOS -->
+      <section class="step hidden" id="step-2">
+        <h2>Escolha o horário</h2>
+        <p class="step-sub" id="slotsDate"></p>
+        <div class="slots" id="slotsGrid"></div>
+      </section>
+
+      <!-- PASSO 3: INGRESSOS -->
+      <section class="step hidden" id="step-3">
+        <h2>Quantos ingressos?</h2>
+        <article class="plan-card">
+          <div class="plan-head">
+            <div>
+              <p class="plan-kind" id="planKind">Terça a Quinta</p>
+              <h3>Ingresso Fly</h3>
+              <p class="plan-lead">55 minutos de acesso às estações do parque</p>
+            </div>
+            <div class="plan-price">
+              <p class="old" id="planOld">de: R$ 140,00</p>
+              <p class="new"><strong id="planNew">R$ 70,00</strong></p>
+              <p class="promo">(valor promocional)</p>
+            </div>
+          </div>
+          <div class="qty-row">
+            <div class="qty">
+              <button id="qtyMinus" aria-label="Diminuir">−</button>
+              <span id="qtyVal">1</span>
+              <button id="qtyPlus" aria-label="Aumentar">+</button>
+            </div>
+            <a class="btn btn-outline btn-sm" href="https://wa.me/55669996779080" target="_blank" rel="noopener">Pacotes de festa pelo WhatsApp</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- PASSO 4: DADOS -->
+      <section class="step hidden" id="step-4">
+        <h2>Dados do comprador</h2>
+        <form class="buyer-form" id="buyerForm">
+          <label>Nome completo<input required name="nome" placeholder="Nome que aparece no ingresso" /></label>
+          <label>E-mail (o ingresso é enviado aqui)<input required type="email" name="email" placeholder="voce@exemplo.com" /></label>
+          <label>Telefone / WhatsApp<input required name="tel" placeholder="(66) 9 0000-0000" /></label>
+          <label class="inline">
+            <input type="checkbox" required />
+            Li e aceito as <a href="index.html#porque">Regras de Segurança</a> e a <a href="index.html#porque">Política de Cancelamento</a>
+          </label>
+        </form>
+      </section>
+
+      <!-- PASSO 5: PAGAMENTO -->
+      <section class="step hidden" id="step-5">
+        <h2>Pagamento</h2>
+        <div class="pay-tabs" id="payTabs">
+          <button class="active" data-tab="pix">Pix</button>
+          <button data-tab="cartao">Cartão</button>
+          <button data-tab="voucher">Voucher</button>
+        </div>
+
+        <div class="pay-panel" id="pay-pix">
+          <div class="qr photo-slot" data-label="QR PIX"><span>QR CODE</span></div>
+          <p class="pay-hint">Pague em até 5 minutos no app do seu banco. O ingresso cai no seu e-mail na hora da confirmação.</p>
+        </div>
+
+        <div class="pay-panel hidden" id="pay-cartao">
+          <label>Número do cartão<input inputmode="numeric" placeholder="0000 0000 0000 0000" /></label>
+          <div class="row">
+            <label>Validade<input placeholder="MM/AA" /></label>
+            <label>CVV<input inputmode="numeric" placeholder="123" /></label>
+            <label>Parcelas
+              <select>
+                <option>1× R$ 0,00</option>
+              </select>
+            </label>
+          </div>
+          <p class="pay-hint">Demonstração — nenhum valor é processado.</p>
+        </div>
+
+        <div class="pay-panel hidden" id="pay-voucher">
+          <label>Identificador do voucher<input placeholder="0000-0000-0000" /></label>
+          <p class="pay-hint">Comprando por outra plataforma? Use o identificador para resgatar aqui.</p>
+        </div>
+
+        <button class="btn btn-primary btn-lg confirm" id="confirmBtn">Confirmar compra</button>
+      </section>
+
+      <!-- CONFIRMADO -->
+      <section class="step hidden" id="step-ok">
+        <div class="ok-box">
+          <h2>✅ Pedido simulado</h2>
+          <p id="okSummary"></p>
+          <p class="pay-hint">Em produção, o ingresso seria enviado por e-mail pela plataforma. Nada foi comprado aqui.</p>
+          <button class="btn btn-outline" onclick="location.reload()">Fazer outra compra</button>
+        </div>
+      </section>
+
+      <!-- NAVEGAÇÃO ENTRE PASSOS -->
+      <nav class="step-nav">
+        <button class="btn btn-outline" id="prevBtn" disabled>← Voltar</button>
+        <button class="btn btn-primary" id="nextBtn" disabled>Continuar →</button>
+      </nav>
+    </div>
+
+    <!-- ===== RESUMO ===== -->
+    <aside class="summary">
+      <h3>Resumo</h3>
+      <dl>
+        <div><dt>Data</dt><dd id="sumDate">—</dd></div>
+        <div><dt>Horário</dt><dd id="sumTime">—</dd></div>
+        <div><dt>Qtd.</dt><dd id="sumQty">1</dd></div>
+      </dl>
+      <div class="summary-total">
+        <span>Total</span><strong id="sumTotal">R$ 0,00</strong>
+      </div>
+      <ul class="summary-bullets">
+        <li>Ingresso no nome de quem comprou</li>
+        <li>Envio por e-mail e WhatsApp</li>
+        <li>Regras e política aplicam-se a todos os ingressos</li>
+      </ul>
+    </aside>
+
+  </main>
+
+  <script src="confetti.js"></script>
+  <script src="compra.js"></script>
+</body>
+</html>
