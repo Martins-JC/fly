@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fly-park.netlify.app/sitemap.xml
