@@ -26,3 +26,106 @@
 @media(max-width:800px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fly-location{grid-template-columns:1fr;gap:26px}.location-map-wrap,.location-map-wrap iframe{min-height:300px;height:300px}.reviews-panel{grid-template-columns:1fr;text-align:center}.reviews-actions{justify-content:center}}
 @media(max-width:480px){.stats-grid{gap:10px}.stat-card{padding:22px 10px}.stat-label{font-size:10px}.reviews-actions{flex-direction:column}.reviews-actions .btn{width:100%;justify-content:center}.location-map-wrap,.location-map-wrap iframe{height:260px;min-height:260px}}
 @media(prefers-reduced-motion:reduce){.stat-card{transition:none}}
+
+
+/* Ajustes de localização e mapa */
+.fly-location {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  background: var(--bg);
+  min-width: 0;
+}
+.location-heading {
+  min-width: 0;
+}
+.location-heading .section-title {
+  max-width: 100%;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  font-size: clamp(30px, 4vw, 58px);
+}
+.location-heading > p:not(.eyebrow) {
+  overflow-wrap: break-word;
+}
+.location-map-wrap {
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 18px;
+}
+.location-map-wrap iframe {
+  width: 100%;
+  max-width: 100%;
+  border-radius: inherit;
+}
+
+/* Evita cortes horizontais nas atrações em telas menores */
+@media (max-width: 980px) {
+  .fly-location {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .fly-location {
+    padding-inline: 5vw;
+    gap: 22px;
+  }
+  .location-heading,
+  .location-map-wrap {
+    width: 100%;
+  }
+  .location-heading .section-title {
+    font-size: clamp(28px, 8vw, 40px);
+    line-height: 1.05;
+  }
+  .location-map-wrap,
+  .location-map-wrap iframe {
+    height: 280px;
+    min-height: 280px;
+  }
+  .attr-grid {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .attr-grid .attr-card,
+  .attr-grid .attr-card.span-5,
+  .attr-grid .attr-card.span-6,
+  .attr-grid .attr-card.span-7 {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    min-height: 340px;
+    border-radius: 18px;
+  }
+  .attr-grid .attr-card.tall {
+    min-height: 340px;
+  }
+  .attr-card > h3,
+  .attr-card > p,
+  .attr-card > .attr-tag {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .attr-card > p {
+    margin-inline: 0;
+    padding-inline: 24px;
+    line-height: 1.5;
+  }
+}
+@media (max-width: 380px) {
+  .attr-grid .attr-card,
+  .attr-grid .attr-card.tall {
+    min-height: 360px;
+  }
+  .attr-card > h3,
+  .attr-card > p,
+  .attr-card > .attr-tag {
+    padding-inline: 18px;
+  }
+  .attr-card > p {
+    margin-inline: 0;
+  }
+}
