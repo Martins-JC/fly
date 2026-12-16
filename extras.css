@@ -232,3 +232,45 @@
   }
 }
 
+/* Seções de destaque em largura total; conteúdo interno permanece centralizado. */
+.fly-stats.section,
+.fly-reviews.section,
+.fly-location.section {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  box-sizing: border-box;
+}
+
+.fly-stats .fly-stats-inner {
+  width: min(var(--maxw, 1200px), 92vw);
+  margin-inline: auto;
+}
+
+.fly-reviews .reviews-heading,
+.fly-reviews .reviews-panel,
+.fly-reviews .reviews-note {
+  width: min(900px, 92vw);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.fly-location.section {
+  padding-inline: clamp(20px, 4vw, 64px);
+}
+
+.fly-location .location-heading {
+  width: min(var(--maxw, 1200px), 100%);
+  margin-inline: auto;
+}
+
+.fly-location .location-map-wrap {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 800px) {
+  .fly-location.section {
+    padding-inline: 4vw;
+  }
+}
