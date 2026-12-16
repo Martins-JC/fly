@@ -186,6 +186,38 @@
     host.insertBefore(slot, host.firstChild);
   };
 
+  /* ---------- Contadores animados ---------- */
+  var counters = Array.prototype.slice.call(document.querySelectorAll("[data-count]"));
+  function animateCounter(el) {
+    var target = Number(el.getAttribute("data-count"));
+    if (!Number.isFinite(target)) return;
+    if (reduced || !("requestAnimationFrame" in window)) { el.textContent = String(target); return; }
+    var start = null, duration = 1100;
+    function frame(now) {
+      if (start === null) start = now;
+      var progress = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = String(Math.round(target * eased));
+      if (progress < 1) window.requestAnimationFrame(frame);
+    }
+    window.requestAnimationFrame(frame);
+  }
+  if ("IntersectionObserver" in window) {
+    var statsObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          statsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.65 });
+    counters.forEach(function(counter) { statsObserver.observe(counter); });
+    window.addEventListener("pagehide", function() { statsObserver.disconnect(); }, { once: true });
+  } else {
+    counters.forEach(animateCounter);
+  }
+
+
   /* ---------- Menu mobile ---------- */
   var header = document.querySelector(".site-header");
   var navToggle = document.getElementById("navToggle");

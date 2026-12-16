@@ -1,0 +1,449 @@
+/* Complementos: métricas, avaliações, mapa e responsividade */
+.fly-stats,.fly-reviews,.fly-location{position:relative;isolation:isolate}
+.fly-stats{background:linear-gradient(135deg,#0c0d12 0%,#111827 48%,#0c0d12 100%)}
+.fly-stats-inner,.reviews-heading,.location-heading{width:min(var(--maxw,1200px),92vw);margin-inline:auto}
+.fly-stats-inner{text-align:center}
+.eyebrow{color:var(--acid,#CFFF28);font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;margin-bottom:14px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:42px}
+.stat-card{padding:30px 18px;border:1px solid rgba(245,244,243,.13);border-radius:20px;background:rgba(255,255,255,.035);display:flex;flex-direction:column;gap:8px;transition:transform .3s,border-color .3s}
+.stat-card:hover{transform:translateY(-6px);border-color:var(--orange,#FA773C)}
+.stat-number{font-size:clamp(42px,6vw,68px);line-height:1;font-weight:900;letter-spacing:-.05em;color:var(--acid,#CFFF28)}
+.stat-label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#aaa)}
+.stats-footnote,.reviews-note{margin:22px auto 0;color:var(--muted,#aaa);font-size:12px;max-width:75ch;line-height:1.7}
+.fly-reviews{background:linear-gradient(135deg,#0c0d12 0%,#111827 48%,#0c0d12 100%)}
+.reviews-heading{text-align:center;margin-bottom:38px}
+.reviews-heading>p:last-child{color:var(--muted,#aaa);max-width:62ch;margin:16px auto 0;line-height:1.7}
+.reviews-panel{width:min(900px,92vw);margin:auto;display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:center;padding:clamp(24px,4vw,44px);border:1px solid rgba(245,244,243,.15);border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.025))}
+.google-mark{font-size:30px;font-weight:800;letter-spacing:-.06em;color:#fff;text-align:center}
+.reviews-copy h3{font-size:clamp(19px,2.5vw,26px);margin-bottom:10px}
+.reviews-copy p{color:var(--muted,#aaa);line-height:1.7;font-size:14px}
+.reviews-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.reviews-note{text-align:center}
+.fly-location{display:grid;grid-template-columns:minmax(250px,.8fr) minmax(0,1.2fr);gap:42px;align-items:center;background:var(--bg-soft)}
+.location-heading p:not(.eyebrow){color:var(--muted,#aaa);line-height:1.7;margin:16px 0 24px}
+.location-map-wrap{width:100%;min-height:360px;border-radius:22px;overflow:hidden;border:1px solid rgba(245,244,243,.15);box-shadow:0 22px 60px rgba(0,0,0,.35)}
+.location-map-wrap iframe{display:block;width:100%;height:380px;border:0;filter:saturate(.82) contrast(1.02)}
+@media(max-width:800px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fly-location{grid-template-columns:1fr;gap:26px}.location-map-wrap,.location-map-wrap iframe{min-height:300px;height:300px}.reviews-panel{grid-template-columns:1fr;text-align:center}.reviews-actions{justify-content:center}}
+@media(max-width:480px){.stats-grid{gap:10px}.stat-card{padding:22px 10px}.stat-label{font-size:10px}.reviews-actions{flex-direction:column}.reviews-actions .btn{width:100%;justify-content:center}.location-map-wrap,.location-map-wrap iframe{height:260px;min-height:260px}}
+@media(prefers-reduced-motion:reduce){.stat-card{transition:none}}
+
+
+/* Ajustes de localização e mapa */
+.fly-location {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  background: var(--bg);
+  min-width: 0;
+}
+.location-heading {
+  min-width: 0;
+}
+.location-heading .section-title {
+  max-width: 100%;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  font-size: clamp(30px, 4vw, 58px);
+}
+.location-heading > p:not(.eyebrow) {
+  overflow-wrap: break-word;
+}
+.location-map-wrap {
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 18px;
+}
+.location-map-wrap iframe {
+  width: 100%;
+  max-width: 100%;
+  border-radius: inherit;
+}
+
+/* Evita cortes horizontais nas atrações em telas menores */
+@media (max-width: 980px) {
+  .fly-location {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .fly-location {
+    padding-inline: 5vw;
+    gap: 22px;
+  }
+  .location-heading,
+  .location-map-wrap {
+    width: 100%;
+  }
+  .location-heading .section-title {
+    font-size: clamp(28px, 8vw, 40px);
+    line-height: 1.05;
+  }
+  .location-map-wrap,
+  .location-map-wrap iframe {
+    height: 280px;
+    min-height: 280px;
+  }
+  .attr-grid {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .attr-grid .attr-card,
+  .attr-grid .attr-card.span-5,
+  .attr-grid .attr-card.span-6,
+  .attr-grid .attr-card.span-7 {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    min-height: 340px;
+    border-radius: 18px;
+  }
+  .attr-grid .attr-card.tall {
+    min-height: 340px;
+  }
+  .attr-card > h3,
+  .attr-card > p,
+  .attr-card > .attr-tag {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .attr-card > p {
+    margin-inline: 0;
+    padding-inline: 24px;
+    line-height: 1.5;
+  }
+}
+@media (max-width: 380px) {
+  .attr-grid .attr-card,
+  .attr-grid .attr-card.tall {
+    min-height: 360px;
+  }
+  .attr-card > h3,
+  .attr-card > p,
+  .attr-card > .attr-tag {
+    padding-inline: 18px;
+  }
+  .attr-card > p {
+    margin-inline: 0;
+  }
+}
+
+
+/* Cabeçalho do mapa: quebra controlada no desktop para não cortar palavras */
+.fly-location .location-heading {
+  width: 100%;
+  max-width: none;
+}
+.fly-location .location-heading .section-title {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  font-size: clamp(32px, 3.2vw, 48px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  white-space: normal;
+  overflow: visible;
+  text-wrap: balance;
+}
+.fly-location .location-heading .section-title br {
+  display: block;
+}
+.fly-location .location-heading > p:not(.eyebrow) {
+  max-width: 42ch;
+}
+
+/* Transição cromática contínua entre os blocos de conteúdo */
+.fly-stats,
+.fly-reviews,
+.fly-location {
+  background-size: 180% 180%;
+  animation: fly-color-drift 18s ease-in-out infinite alternate;
+}
+@keyframes fly-color-drift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fly-stats,
+  .fly-reviews,
+  .fly-location {
+    animation: none;
+  }
+}
+
+/* Correção definitiva: fundo animado aplicado às seções reais.
+   Este arquivo é carregado depois de style.css, portanto as regras ficam aqui. */
+.fly-stats,
+.fly-reviews,
+.fly-location {
+  background: linear-gradient(
+    115deg,
+    #0c0d12 0%,
+    #18213a 22%,
+    #351a31 42%,
+    #202044 62%,
+    #332018 82%,
+    #0c0d12 100%
+  ) !important;
+  background-size: 350% 350% !important;
+  animation: fly-section-color-flow 16s ease-in-out infinite alternate !important;
+}
+
+@keyframes fly-section-color-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Remover integralmente o aspecto de cartão/caixa dos contadores e avaliações. */
+.fly-stats .stat-card,
+.fly-reviews .reviews-panel {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.fly-stats .stat-card {
+  padding: 30px 18px;
+}
+
+.fly-reviews .reviews-panel {
+  width: min(900px, 92vw);
+  padding: 0;
+  gap: 28px;
+}
+
+.fly-stats .stat-card:hover {
+  transform: translateY(-4px);
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fly-stats,
+  .fly-reviews,
+  .fly-location {
+    animation: none !important;
+  }
+}
+
+/* Seções de destaque em largura total; conteúdo interno permanece centralizado. */
+.fly-stats.section,
+.fly-reviews.section,
+.fly-location.section {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  box-sizing: border-box;
+}
+
+.fly-stats .fly-stats-inner {
+  width: min(var(--maxw, 1200px), 92vw);
+  margin-inline: auto;
+}
+
+.fly-reviews .reviews-heading,
+.fly-reviews .reviews-panel,
+.fly-reviews .reviews-note {
+  width: min(900px, 92vw);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.fly-location.section {
+  padding-inline: clamp(20px, 4vw, 64px);
+}
+
+.fly-location .location-heading {
+  width: min(var(--maxw, 1200px), 100%);
+  margin-inline: auto;
+}
+
+.fly-location .location-map-wrap {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 800px) {
+  .fly-location.section {
+    padding-inline: 4vw;
+  }
+}
+
+/* Fundo cromático compartilhado: evita que cada seção pareça um bloco isolado.
+   O background-attachment: fixed mantém o mesmo gradiente alinhado à viewport
+   enquanto o usuário rola entre métricas, avaliações e localização. */
+.fly-stats.section,
+.fly-reviews.section,
+.fly-location.section {
+  background-image: linear-gradient(
+    115deg,
+    #0c0d12 0%,
+    #18213a 22%,
+    #351a31 42%,
+    #202044 62%,
+    #332018 82%,
+    #0c0d12 100%
+  ) !important;
+  background-color: #0c0d12 !important;
+  background-size: 350% 350% !important;
+  background-position: 0% 50%;
+  background-attachment: fixed !important;
+  animation: fly-section-color-flow 20s ease-in-out infinite alternate !important;
+}
+
+/* Remove os fundos independentes que criavam uma segunda camada por seção. */
+.fly-stats.section::before,
+.fly-reviews.section::before,
+.fly-location.section::before {
+  content: none !important;
+  display: none !important;
+}
+
+@media (max-width: 800px) {
+  .fly-stats.section,
+  .fly-reviews.section,
+  .fly-location.section {
+    background-attachment: scroll !important;
+    background-size: 220% 220% !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fly-stats.section,
+  .fly-reviews.section,
+  .fly-location.section {
+    animation: none !important;
+  }
+}
+
+/* IDENTIDADE VISUAL GLOBAL
+   Um único gradiente animado fica atrás de toda a página. As seções deixam
+   de pintar retângulos próprios, permitindo que as cores fluam continuamente
+   do início ao fim do site durante a rolagem. */
+html {
+  background: #0c0d12;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    #0c0d12 0%,
+    #17152a 18%,
+    #32172f 36%,
+    #171d38 54%,
+    #332018 72%,
+    #17152a 88%,
+    #0c0d12 100%
+  );
+  background-size: 400% 400%;
+  background-position: 0% 50%;
+  animation: fly-global-color-flow 24s ease-in-out infinite alternate;
+}
+
+@keyframes fly-global-color-flow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Todas as seções principais usam o mesmo fundo global, sem blocos de cor. */
+main,
+main > section,
+.fly-stats.section,
+.fly-reviews.section,
+.fly-location.section,
+.site-footer {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Remove os fundos locais que interrompiam visualmente a continuidade. */
+.events,
+.final-cta,
+.site-footer {
+  background: transparent !important;
+}
+
+.final-cta {
+  border-color: rgba(245, 244, 243, 0.16);
+}
+
+/* Os cartões internos continuam destacados; só o fundo das seções é unificado. */
+.fly-stats .stat-card,
+.fly-reviews .reviews-panel {
+  background: transparent !important;
+}
+
+/* O hero mantém suas imagens e camadas próprias sobre o fundo global. */
+.hero-media,
+.hero-scrim {
+  background-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none !important;
+  }
+}
+
+/* Rodapé com identidade própria, separado visualmente do fundo global. */
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(72, 84, 199, 0.20), transparent 68%),
+    linear-gradient(180deg, #171a2b 0%, #0a0b12 100%) !important;
+  border-top: 1px solid rgba(139, 151, 220, 0.22);
+  box-shadow: 0 -24px 70px rgba(5, 7, 18, 0.28);
+}
+
+.site-footer .footer-glow {
+  opacity: 0.55;
+}
+
+/* Centraliza o CTA da seção de avaliações em desktop e mobile. */
+.fly-reviews .reviews-actions {
+  width: min(900px, 92vw);
+  margin: 28px auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.fly-reviews .reviews-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .fly-reviews .reviews-actions {
+    width: min(900px, 92vw);
+    flex-direction: row;
+  }
+
+  .fly-reviews .reviews-actions .btn {
+    width: auto;
+  }
+}
