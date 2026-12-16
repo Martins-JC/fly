@@ -217,6 +217,102 @@
     counters.forEach(animateCounter);
   }
 
+
+  /* ---------- Avaliações reais do Google ---------- */
+  (function loadGoogleReviews() {
+    var root = document.getElementById("googleReviews");
+    if (!root) return;
+
+    function node(tag, className, text) {
+      var el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+
+    function stars(rating) {
+      var value = Math.max(0, Math.min(5, Number(rating) || 0));
+      return "★★★★★".slice(0, Math.round(value)) + "☆☆☆☆☆".slice(0, 5 - Math.round(value));
+    }
+
+    function render(data) {
+      root.textContent = "";
+      root.setAttribute("aria-busy", "false");
+
+      var summary = node("div", "google-rating-summary");
+      var rating = node("strong", "google-rating-number", Number(data.rating || 0).toFixed(1).replace(".", ","));
+      var details = node("div", "google-rating-details");
+      details.appendChild(node("div", "google-rating-stars", stars(data.rating)));
+      details.appendChild(node("p", "", (Number(data.userRatingCount || 0)).toLocaleString("pt-BR") + " avaliações no Google"));
+      summary.appendChild(rating);
+      summary.appendChild(details);
+      summary.appendChild(node("span", "google-wordmark", "Google"));
+      root.appendChild(summary);
+
+      var list = node("div", "google-review-list");
+      (data.reviews || []).forEach(function(review) {
+        var card = node("article", "google-review-card");
+        var author = review.authorAttribution || {};
+        var head = node("div", "google-review-author");
+        if (author.photoUri) {
+          var avatarLink = node("a", "google-review-avatar-link");
+          avatarLink.href = author.uri || review.googleMapsUri || data.googleMapsUri || "https://www.google.com/maps";
+          avatarLink.target = "_blank";
+          avatarLink.rel = "noopener noreferrer";
+          var avatar = node("img", "google-review-avatar");
+          avatar.src = author.photoUri;
+          avatar.alt = "";
+          avatar.loading = "lazy";
+          avatarLink.appendChild(avatar);
+          head.appendChild(avatarLink);
+        }
+        var identity = node("div", "google-review-identity");
+        var authorName = node("a", "google-review-name", author.displayName || "Usuário do Google");
+        authorName.href = author.uri || review.googleMapsUri || data.googleMapsUri || "https://www.google.com/maps";
+        authorName.target = "_blank";
+        authorName.rel = "noopener noreferrer";
+        identity.appendChild(authorName);
+        identity.appendChild(node("span", "google-review-date", review.relativePublishTimeDescription || ""));
+        head.appendChild(identity);
+        card.appendChild(head);
+
+        var meta = node("div", "google-review-meta");
+        meta.appendChild(node("span", "google-review-stars", stars(review.rating)));
+        meta.appendChild(node("span", "google-review-source", "Google"));
+        card.appendChild(meta);
+
+        var text = review.text && review.text.text ? review.text.text : (review.originalText && review.originalText.text ? review.originalText.text : "");
+        if (text) card.appendChild(node("p", "google-review-text", text));
+
+        if (review.googleMapsUri) {
+          var source = node("a", "google-review-link", "Ver avaliação no Google ↗");
+          source.href = review.googleMapsUri;
+          source.target = "_blank";
+          source.rel = "noopener noreferrer";
+          card.appendChild(source);
+        }
+        list.appendChild(card);
+      });
+      root.appendChild(list);
+
+      if (!data.reviews || !data.reviews.length) {
+        root.appendChild(node("p", "google-reviews-empty", "O Google não retornou avaliações para exibição neste momento."));
+      }
+    }
+
+    fetch("/.netlify/functions/google-reviews")
+      .then(function(response) {
+        if (!response.ok) throw new Error("Não foi possível carregar as avaliações.");
+        return response.json();
+      })
+      .then(render)
+      .catch(function() {
+        root.setAttribute("aria-busy", "false");
+        root.textContent = "";
+        root.appendChild(node("p", "google-reviews-error", "As avaliações não puderam ser carregadas agora. Consulte as avaliações diretamente no Google."));
+      });
+  })();
+
   /* ---------- Menu mobile ---------- */
   var header = document.querySelector(".site-header");
   var navToggle = document.getElementById("navToggle");
