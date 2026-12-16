@@ -366,25 +366,26 @@
   </main>
 
  
-  <!-- ===== AVALIAÇÕES ===== -->
+  <!-- ===== AVALIAÇÕES DO GOOGLE ===== -->
   <section class="fly-reviews section" id="avaliacoes" aria-labelledby="reviews-title">
     <div class="reviews-heading">
       <p class="eyebrow">SUA EXPERIÊNCIA IMPORTA</p>
       <h2 class="section-title" id="reviews-title">O QUE ESTÃO FALANDO DO FLY?</h2>
-      <p>Consulte as avaliações publicadas no Google e compartilhe sua experiência diretamente por lá.</p>
+      <p>Avaliações reais de quem já viveu a experiência Fly Park.</p>
     </div>
-    <div class="reviews-panel">
-      <div class="google-mark" aria-hidden="true">Google</div>
-      <div class="reviews-copy">
-        <h3>Avaliações verificadas no Google</h3>
-        <p>Veja comentários, fotos e a nota atualizada diretamente na plataforma. Assim, você consulta sempre a informação original, sem avaliações reproduzidas ou números desatualizados aqui.</p>
-        <div class="reviews-actions">
-          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Fly+Park+Indoor+Sorriso+MT" target="_blank" rel="noopener noreferrer">VER AVALIAÇÕES NO GOOGLE ↗</a>
-          <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Fly+Park+Indoor+Sorriso+MT" target="_blank" rel="noopener noreferrer" aria-label="Encontrar o Fly Park no Google para escrever uma avaliação">AVALIAR O FLY PARK</a>
-        </div>
+
+    <div class="google-reviews" id="googleReviews" aria-live="polite" aria-busy="true">
+      <div class="reviews-loading">
+        <span class="reviews-spinner" aria-hidden="true"></span>
+        <p>Carregando avaliações do Google…</p>
       </div>
     </div>
-    <p class="reviews-note">A integração automática para exibir as avaliações dentro do site depende do Place ID do estabelecimento e de uma chave da Google Places API configurada com segurança.</p>
+
+    <div class="reviews-actions">
+      <a class="btn btn-primary" id="googleAllReviews" href="https://www.google.com/maps/search/?api=1&query=Fly+Park+Indoor+Sorriso+MT" target="_blank" rel="noopener noreferrer">VER TODAS NO GOOGLE ↗</a>
+      <a class="btn btn-outline" id="googleWriteReview" href="https://www.google.com/maps/search/?api=1&query=Fly+Park+Indoor+Sorriso+MT" target="_blank" rel="noopener noreferrer">AVALIAR O FLY PARK</a>
+    </div>
+    <p class="reviews-note">As avaliações são fornecidas pelo Google. Exibimos até cinco avaliações retornadas pela plataforma.</p>
   </section>
 
   <!-- ===== LOCALIZAÇÃO ===== -->
