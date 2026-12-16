@@ -402,3 +402,18 @@ main > section,
     animation: none !important;
   }
 }
+
+/* Rodapé com identidade própria, separado visualmente do fundo global. */
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(72, 84, 199, 0.20), transparent 68%),
+    linear-gradient(180deg, #171a2b 0%, #0a0b12 100%) !important;
+  border-top: 1px solid rgba(139, 151, 220, 0.22);
+  box-shadow: 0 -24px 70px rgba(5, 7, 18, 0.28);
+}
+
+.site-footer .footer-glow {
+  opacity: 0.55;
+}
