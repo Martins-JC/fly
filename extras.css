@@ -417,3 +417,33 @@ main > section,
 .site-footer .footer-glow {
   opacity: 0.55;
 }
+
+/* Centraliza o CTA da seção de avaliações em desktop e mobile. */
+.fly-reviews .reviews-actions {
+  width: min(900px, 92vw);
+  margin: 28px auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.fly-reviews .reviews-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .fly-reviews .reviews-actions {
+    width: min(900px, 92vw);
+    flex-direction: row;
+  }
+
+  .fly-reviews .reviews-actions .btn {
+    width: auto;
+  }
+}
