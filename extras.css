@@ -172,3 +172,63 @@
     animation: none;
   }
 }
+
+/* Correção definitiva: fundo animado aplicado às seções reais.
+   Este arquivo é carregado depois de style.css, portanto as regras ficam aqui. */
+.fly-stats,
+.fly-reviews,
+.fly-location {
+  background: linear-gradient(
+    115deg,
+    #0c0d12 0%,
+    #18213a 22%,
+    #351a31 42%,
+    #202044 62%,
+    #332018 82%,
+    #0c0d12 100%
+  ) !important;
+  background-size: 350% 350% !important;
+  animation: fly-section-color-flow 16s ease-in-out infinite alternate !important;
+}
+
+@keyframes fly-section-color-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Remover integralmente o aspecto de cartão/caixa dos contadores e avaliações. */
+.fly-stats .stat-card,
+.fly-reviews .reviews-panel {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.fly-stats .stat-card {
+  padding: 30px 18px;
+}
+
+.fly-reviews .reviews-panel {
+  width: min(900px, 92vw);
+  padding: 0;
+  gap: 28px;
+}
+
+.fly-stats .stat-card:hover {
+  transform: translateY(-4px);
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fly-stats,
+  .fly-reviews,
+  .fly-location {
+    animation: none !important;
+  }
+}
+
