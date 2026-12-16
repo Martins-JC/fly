@@ -1,6 +1,6 @@
 /* Complementos: métricas, avaliações, mapa e responsividade */
 .fly-stats,.fly-reviews,.fly-location{position:relative;isolation:isolate}
-.fly-stats{background:radial-gradient(ellipse at 50% 0%,rgba(250,119,60,.13),transparent 65%),var(--bg-soft)}
+.fly-stats{background:linear-gradient(135deg,#0c0d12 0%,#111827 48%,#0c0d12 100%)}
 .fly-stats-inner,.reviews-heading,.location-heading{width:min(var(--maxw,1200px),92vw);margin-inline:auto}
 .fly-stats-inner{text-align:center}
 .eyebrow{color:var(--acid,#CFFF28);font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;margin-bottom:14px}
@@ -10,7 +10,7 @@
 .stat-number{font-size:clamp(42px,6vw,68px);line-height:1;font-weight:900;letter-spacing:-.05em;color:var(--acid,#CFFF28)}
 .stat-label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#aaa)}
 .stats-footnote,.reviews-note{margin:22px auto 0;color:var(--muted,#aaa);font-size:12px;max-width:75ch;line-height:1.7}
-.fly-reviews{background:radial-gradient(ellipse at 10% 50%,rgba(72,84,199,.13),transparent 60%),var(--bg)}
+.fly-reviews{background:linear-gradient(135deg,#0c0d12 0%,#111827 48%,#0c0d12 100%)}
 .reviews-heading{text-align:center;margin-bottom:38px}
 .reviews-heading>p:last-child{color:var(--muted,#aaa);max-width:62ch;margin:16px auto 0;line-height:1.7}
 .reviews-panel{width:min(900px,92vw);margin:auto;display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:center;padding:clamp(24px,4vw,44px);border:1px solid rgba(245,244,243,.15);border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.025))}
@@ -127,5 +127,48 @@
   }
   .attr-card > p {
     margin-inline: 0;
+  }
+}
+
+
+/* Cabeçalho do mapa: quebra controlada no desktop para não cortar palavras */
+.fly-location .location-heading {
+  width: 100%;
+  max-width: none;
+}
+.fly-location .location-heading .section-title {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  font-size: clamp(32px, 3.2vw, 48px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  white-space: normal;
+  overflow: visible;
+  text-wrap: balance;
+}
+.fly-location .location-heading .section-title br {
+  display: block;
+}
+.fly-location .location-heading > p:not(.eyebrow) {
+  max-width: 42ch;
+}
+
+/* Transição cromática contínua entre os blocos de conteúdo */
+.fly-stats,
+.fly-reviews,
+.fly-location {
+  background-size: 180% 180%;
+  animation: fly-color-drift 18s ease-in-out infinite alternate;
+}
+@keyframes fly-color-drift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fly-stats,
+  .fly-reviews,
+  .fly-location {
+    animation: none;
   }
 }
