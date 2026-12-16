@@ -321,3 +321,84 @@
     animation: none !important;
   }
 }
+
+/* IDENTIDADE VISUAL GLOBAL
+   Um único gradiente animado fica atrás de toda a página. As seções deixam
+   de pintar retângulos próprios, permitindo que as cores fluam continuamente
+   do início ao fim do site durante a rolagem. */
+html {
+  background: #0c0d12;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    #0c0d12 0%,
+    #17152a 18%,
+    #32172f 36%,
+    #171d38 54%,
+    #332018 72%,
+    #17152a 88%,
+    #0c0d12 100%
+  );
+  background-size: 400% 400%;
+  background-position: 0% 50%;
+  animation: fly-global-color-flow 24s ease-in-out infinite alternate;
+}
+
+@keyframes fly-global-color-flow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Todas as seções principais usam o mesmo fundo global, sem blocos de cor. */
+main,
+main > section,
+.fly-stats.section,
+.fly-reviews.section,
+.fly-location.section,
+.site-footer {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Remove os fundos locais que interrompiam visualmente a continuidade. */
+.events,
+.final-cta,
+.site-footer {
+  background: transparent !important;
+}
+
+.final-cta {
+  border-color: rgba(245, 244, 243, 0.16);
+}
+
+/* Os cartões internos continuam destacados; só o fundo das seções é unificado. */
+.fly-stats .stat-card,
+.fly-reviews .reviews-panel {
+  background: transparent !important;
+}
+
+/* O hero mantém suas imagens e camadas próprias sobre o fundo global. */
+.hero-media,
+.hero-scrim {
+  background-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none !important;
+  }
+}
